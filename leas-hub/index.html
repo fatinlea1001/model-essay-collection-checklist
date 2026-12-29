@@ -73,7 +73,23 @@
     #lea-hub-demo .timer .primary{background:white;color:#111}
     @media(min-width:700px){#lea-hub-demo main{padding:30px 35px}#lea-hub-demo .hero{padding:28px}}
     @media(max-width:600px){#lea-hub-demo{margin:0;border-radius:0;border:none;min-height:100vh}}
-    </style>
+    #lea-hub-demo .fitness-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+#lea-hub-demo .checkin-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;display:grid;gap:12px}
+#lea-hub-demo .checkin-card label{font-weight:550;font-size:14px;display:block}
+#lea-hub-demo .checkin-card input,#lea-hub-demo .checkin-card textarea{display:block;margin-top:5px;width:100%;color-scheme:dark;font:inherit}
+#lea-hub-demo .checkin-card textarea{resize:vertical}
+#lea-hub-demo .measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lea-hub-demo .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#lea-hub-demo .photo-item{margin:0;overflow:hidden;border:1px solid var(--line);background:#111;border-radius:12px}
+#lea-hub-demo .photo-item img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#0a0a0a;display:block}
+#lea-hub-demo .photo-item figcaption{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
+#lea-hub-demo .photo-item button,#lea-hub-demo .photo-item a{flex:1;text-align:center;font-size:13px;padding:8px;min-height:38px}
+#lea-hub-demo .photo-item a{color:white;text-decoration:underline;display:grid;place-items:center}
+#lea-hub-demo .photo-actions{display:flex;gap:8px;flex-wrap:wrap}
+#lea-hub-demo .photo-actions button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1}
+#lea-hub-demo #lea-checkin-list button{width:100%;text-align:left}
+@media(max-width:440px){#lea-hub-demo .fitness-nav{gap:5px}#lea-hub-demo .fitness-nav button{padding:8px 9px;font-size:13px}#lea-hub-demo .checkin-card{padding:12px}#lea-hub-demo .line h2{font-size:22px}}
+</style>
   <div class="brand"><div class="mark">L.</div><div><strong>Lea's Hub</strong><div class="muted">Personal dashboard</div></div></div>
   <nav class="nav" aria-label="Main navigation">
     <button type="button" data-tab="home"><i data-lucide="house" aria-hidden="true"></i> Home</button>
@@ -93,10 +109,10 @@
       <p class="notice"><span id="lea-repo-status">Showing last known repositories.</span></p>
     </section>
     <section id="lea-fitness">
-      <div class="line"><div><div class="eyebrow">My training</div><h2>Weekly workout</h2></div><button type="button" id="lea-history">History</button></div>
+      <div class="line"><div><div class="eyebrow">My training</div><h2>Weekly workout</h2></div><div class="fitness-nav"><button type="button" id="lea-checkin-open">Check-in</button><button type="button" id="lea-history">History</button></div></div>
       <div class="week" id="lea-week" aria-label="Workout day"></div>
       <div id="lea-day-content"></div>
-      <div id="lea-history-panel" hidden><h3>Workout history</h3><div id="lea-history-list"></div><div class="line" style="margin-top:14px;flex-wrap:wrap"><button id="lea-export">Export set records</button><button id="lea-sync-settings">Google Sheets</button></div><div id="lea-sync-panel" hidden style="margin-top:14px"><h3>Google Sheets connection</h3><p class="muted">Connect your private fitness database using its deployed Apps Script URL and connection key. The key is kept in this tab only.</p><label style="display:block;margin-top:10px">Apps Script web app URL<input class="search" id="lea-endpoint" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"></label><label style="display:block;margin-top:10px">Private connection key<input class="search" id="lea-key" type="password" placeholder="Paste the key from your spreadsheet" autocomplete="off"></label><div class="line" style="margin-top:10px;flex-wrap:wrap"><button id="lea-sync" class="primary">Connect &amp; sync</button><button id="lea-disconnect">Disconnect</button></div><a style="display:inline-block;color:#fff;margin-top:10px;font-size:14px" href="https://github.com/fatinlea1001/model-essay-collection-checklist/blob/main/leas-hub/AppsScriptBackend.gs" target="_blank" rel="noopener noreferrer">Apps Script backend source</a><p class="notice" id="lea-sync-status"></p></div><button id="lea-back" style="margin-top:13px">Back to programme</button></div>
+      <section id="lea-checkin-panel" hidden aria-labelledby="lea-checkin-title"><div class="line"><div><h2 id="lea-checkin-title">Daily check-in</h2><p class="muted">Measurements and optional progress photos.</p></div><button type="button" id="lea-checkin-back">Workout</button></div><div class="checkin-card"><label for="lea-checkin-date">Date</label><input type="date" id="lea-checkin-date" class="search"><div class="measure-grid"><label>Weight (kg)<input id="lea-checkin-weight" type="number" inputmode="decimal" min="1" max="500" step="0.1" class="search" placeholder="Optional"></label><label>Waist (cm)<input id="lea-checkin-waist" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label></div><label for="lea-checkin-notes">Notes</label><textarea id="lea-checkin-notes" rows="3" class="search" placeholder="Optional notes"></textarea></div><div class="checkin-card"><div class="line"><h3>Progress photos</h3><span class="muted" id="lea-photo-count">0 / 4</span></div><p class="muted">Optional. Photos stay in this browser and are never uploaded to GitHub or Google Sheets.</p><div class="photo-grid" id="lea-photo-grid"></div><input id="lea-camera-input" type="file" accept="image/*" capture="user" hidden><input id="lea-gallery-input" type="file" accept="image/*" multiple hidden><div class="photo-actions"><button id="lea-camera" type="button" class="primary"><i data-lucide="camera" aria-hidden="true"></i> Take photo</button><button id="lea-gallery" type="button"><i data-lucide="image" aria-hidden="true"></i> Gallery</button></div><p class="notice" id="lea-photo-status" aria-live="polite"></p></div><button id="lea-save-checkin" class="primary" style="width:100%" type="button">Save check-in</button><p id="lea-checkin-status" class="notice" aria-live="polite">Saved on this device only until a measurement-sync feature is added.</p><div class="line" style="margin-top:18px"><h3>Previous check-ins</h3><button id="lea-delete-checkin" type="button">Delete this day</button></div><div id="lea-checkin-list" class="projectlist"></div></section><div id="lea-history-panel" hidden><h3>Workout history</h3><div id="lea-history-list"></div><div class="line" style="margin-top:14px;flex-wrap:wrap"><button id="lea-export">Export set records</button><button id="lea-sync-settings">Google Sheets</button></div><div id="lea-sync-panel" hidden style="margin-top:14px"><h3>Google Sheets connection</h3><p class="muted">Connect your private fitness database using its deployed Apps Script URL and connection key. The key is kept in this tab only.</p><label style="display:block;margin-top:10px">Apps Script web app URL<input class="search" id="lea-endpoint" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"></label><label style="display:block;margin-top:10px">Private connection key<input class="search" id="lea-key" type="password" placeholder="Paste the key from your spreadsheet" autocomplete="off"></label><div class="line" style="margin-top:10px;flex-wrap:wrap"><button id="lea-sync" class="primary">Connect &amp; sync</button><button id="lea-disconnect">Disconnect</button></div><a style="display:inline-block;color:#fff;margin-top:10px;font-size:14px" href="https://github.com/fatinlea1001/model-essay-collection-checklist/blob/main/leas-hub/AppsScriptBackend.gs" target="_blank" rel="noopener noreferrer">Apps Script backend source</a><p class="notice" id="lea-sync-status"></p></div><button id="lea-back" style="margin-top:13px">Back to programme</button></div>
     </section>
   </main>
 </div>
@@ -149,7 +165,7 @@
   }
   function renderProjects(){const q=$('#lea-search').value.toLowerCase();$('#lea-projectlist').innerHTML=projects.filter(p=>p.join(' ').toLowerCase().includes(q)).map(p=>'<div class="project"><div class="picon">'+icon(p[3])+'</div><div class="info"><b>'+esc(p[0])+'</b><div class="muted">'+esc(p[1])+'</div></div><a target="_blank" rel="noopener noreferrer" href="https://github.com/'+encodeURIComponent(p[1])+'/'+encodeURIComponent(p[2])+'">GitHub</a></div>').join('')||'<p class="muted">No matching projects.</p>';icons()}
   function renderDay(){
-    $('#lea-history-panel').hidden=true;$('#lea-day-content').hidden=false;
+    $('#lea-checkin-panel').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=false;$('#lea-day-content').hidden=false;
     $('#lea-week').innerHTML=plan.map((p,i)=>'<button type="button" data-day="'+i+'" '+(day===i?'class="on" aria-pressed="true"':'aria-pressed="false"')+'><b>'+p.d+'</b><span>'+([0,2,4].includes(i)?'Lift':[1,5].includes(i)?'Walk':'Rest')+'</span></button>').join('');
     const p=plan[day];
     $('#lea-day-content').innerHTML='<div class="hero"><p class="eyebrow">'+p.d+' · Suggested plan</p><h2>'+p.name+'</h2><p class="muted">'+p.meta+'</p><div class="line" style="margin-top:16px"><span id="lea-progress-text">'+done()+' / '+total()+' activities & sets</span><b id="lea-percent">'+Math.round(done()/total()*100)+'%</b></div><div class="progress"><div id="lea-progress-bar" style="width:'+done()/total()*100+'%"></div></div></div><div class="sectionlabel">EXERCISES · Tap to expand</div>'+p.items.map((e,i)=>{const s=get(day,i),timed=e.kind==='time',n=s.rows.filter(r=>r.done).length;return '<article class="exercise"><button class="exhead" data-open="'+i+'" aria-expanded="'+(open===i)+'"><span class="smallmark">'+icon(timed?'timer':'dumbbell')+'</span><span class="name"><h3>'+e.name+'</h3><span class="muted">'+(timed?e.reps+' minutes':e.sets+' sets × '+e.reps+' reps'+(e.kg?' · '+e.kg+' kg':''))+'</span></span><span class="count">'+n+'/'+e.sets+'</span>'+icon(open===i?'chevron-up':'chevron-down')+'</button>'+(open===i?'<div class="exbody"><p class="muted">'+e.tip+'</p><table class="sets"><thead><tr><th>'+ (timed?'Activity':'Set')+'</th><th>'+(timed?'Minutes':'Reps')+'</th>'+(!timed?'<th>kg</th>':'')+'<th>Done</th></tr></thead><tbody>'+s.rows.map((r,j)=>'<tr><td>'+(timed?'Walk / move':j+1)+'</td><td><input aria-label="'+(timed?'Minutes':'Reps')+' '+(j+1)+'" type="number" min="0" step="1" data-field="reps" data-i="'+i+'" data-j="'+j+'" value="'+r.reps+'"/></td>'+(!timed?'<td><input type="number" aria-label="Weight for set '+(j+1)+'" min="0" step="0.5" data-field="kg" data-i="'+i+'" data-j="'+j+'" value="'+r.kg+'"/></td>':'')+'<td><input aria-label="Mark '+(timed?'activity':'set '+(j+1))+' complete" type="checkbox" data-check="'+i+'" data-j="'+j+'" '+(r.done?'checked':'')+'/></td></tr>').join('')+'</tbody></table><div class="timer"><div class="line"><div><div class="time-label">'+(timed?'Activity timer':'Rest timer')+'</div><strong id="lea-time-'+i+'">'+fmt(remain(s))+'</strong></div><select aria-label="Timer duration" data-duration="'+i+'">'+(timed?[60,300,600,900,1200,1800]:[30,60,90,120,180]).map(x=>'<option '+(s.duration===x?'selected':'')+' value="'+x+'">'+(x<60?x+' sec':x/60+' min')+'</option>').join('')+'</select></div><div class="actions"><button class="primary" data-start="'+i+'">'+(s.end?'Pause':timed?'Start timer':'Start rest')+'</button><button data-reset="'+i+'">Reset</button></div><div class="time-label" id="lea-status-'+i+'" style="margin-top:8px">'+(s.end?'Counting down':remain(s)===0?'Time is up!':timed?'Ready when you are':'Automatically starts after a completed set')+'</div></div></div>':'')+'</article>'}).join('')+'<button class="primary" id="lea-save" style="width:100%">Save workout</button><p class="notice" id="lea-save-note">Saved workouts stay on this device until Google Sheets is connected. Rest longer if needed; stop if dizzy or unwell.</p>';icons()
@@ -205,14 +221,14 @@
    }catch(err){connected=false;status.textContent='Sync not completed: '+err.message+' Your local workout data is still saved.';if(auto&&$('#lea-save-note'))$('#lea-save-note').textContent='Workout saved locally; Google Sheets sync failed. Reconnect from History.'}
    finally{syncing=false;$('#lea-sync').disabled=false;$('#lea-disconnect').disabled=false;}
  }
- function showHistory(){$('#lea-day-content').hidden=true;$('#lea-history-panel').hidden=false;$('#lea-history-list').innerHTML=history.length?history.map(h=>'<div class="project"><div class="info"><b>'+esc(h.name)+'</b><div class="muted">'+esc(h.date)+' · '+Number(h.done)+'/'+Number(h.total)+' completed</div></div></div>').join(''):'<p class="muted" style="margin:15px 0">No saved workouts yet. Complete a few sets, then save your workout.</p>'}
+ function showHistory(){$('#lea-checkin-panel').hidden=true;$('#lea-week').hidden=false;$('#lea-day-content').hidden=true;$('#lea-history-panel').hidden=false;$('#lea-history-list').innerHTML=history.length?history.map(h=>'<div class="project"><div class="info"><b>'+esc(h.name)+'</b><div class="muted">'+esc(h.date)+' · '+Number(h.done)+'/'+Number(h.total)+' completed</div></div></div>').join(''):'<p class="muted" style="margin:15px 0">No saved workouts yet. Complete a few sets, then save your workout.</p>'}
   root.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
     prepareAudio();if(d.today){siteToday();return}if(d.tab){switchTab(d.tab);return}
     if(d.day!==undefined){day=Number(d.day);open=day===0?1:0;switchTab('fitness');return}
     if(d.open!==undefined){open=open===Number(d.open)?-1:Number(d.open);renderDay();return}
     if(d.start!==undefined){const i=Number(d.start),s=get(day,i);if(s.end){s.left=remain(s);s.end=0}else{s.left=s.left||s.duration;s.end=Date.now()+s.left*1000}renderDay();return}
     if(d.reset!==undefined){const s=get(day,Number(d.reset));s.left=s.duration;s.end=0;renderDay();return}
-    if(b.id==='lea-history')showHistory();if(b.id==='lea-export')exportRecords();if(b.id==='lea-sync-settings')settings();if(b.id==='lea-sync')sync();if(b.id==='lea-disconnect')disconnect();
+    if(b.id==='lea-checkin-open'){openCheckin(dateFor(day));return}if(b.id==='lea-checkin-back'){renderDay();return}if(b.id==='lea-history')showHistory();if(b.id==='lea-export')exportRecords();if(b.id==='lea-sync-settings')settings();if(b.id==='lea-sync')sync();if(b.id==='lea-disconnect')disconnect();
     if(b.id==='lea-back')renderDay();
     if(b.id==='lea-save'){if(!done()){$('#lea-save-note').textContent='Complete at least one activity or set first.';return}
        const records=plan[day].items.flatMap((e,i)=>get(day,i).rows.map((r,j)=>[e.name,j+1,e.kind==='strength'?r.reps:null,e.kind==='strength'?r.kg:null,e.kind==='time'?r.reps:null,r.done]));
@@ -222,6 +238,126 @@
   root.addEventListener('change',ev=>{prepareAudio();const el=ev.target,d=el.dataset;if(d.field){const s=get(day,Number(d.i));s.rows[Number(d.j)][d.field]=Math.max(0,Number(el.value)||0)}
     if(d.check!==undefined){const i=Number(d.check),s=get(day,i);s.rows[Number(d.j)].done=el.checked;if(el.checked&&plan[day].items[i].kind==='strength'){s.left=s.duration;s.end=Date.now()+s.duration*1000}renderDay()}
     if(d.duration!==undefined){const s=get(day,Number(d.duration));s.duration=Number(el.value);s.left=s.duration;s.end=0;renderDay()}persist()
+  });
+
+  // Daily check-ins are isolated from workout sync. Only local IndexedDB
+  // stores photos; no network call ever contains a photo or measurement.
+  let checkinDbPromise,checkinPhotos=[],photoUrls=[],checkinDate='',checkinLoading=false,checkinDirty=false,checkinOp=0;
+  function checkinDb(){
+    if(!checkinDbPromise)checkinDbPromise=new Promise((resolve,reject)=>{
+      if(!window.indexedDB){reject(Error('Local photo storage is unavailable in this browser.'));return}
+      const q=indexedDB.open('leas-hub-checkins-v1',1);
+      q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('daily'))q.result.createObjectStore('daily',{keyPath:'date'})};
+      q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('Unable to open photo storage.'));
+    });
+    return checkinDbPromise;
+  }
+  async function dbAction(mode,operation){
+    const db=await checkinDb();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('daily',mode),q=operation(tx.objectStore('daily'));
+      tx.oncomplete=()=>resolve(q.result);tx.onerror=()=>reject(tx.error||q.error||Error('Storage failed.'));
+      tx.onabort=()=>reject(tx.error||Error('Storage operation was cancelled.'));
+    });
+  }
+  function checkinMsg(t){$('#lea-checkin-status').textContent=t}
+  function renderPhotos(){
+    photoUrls.forEach(u=>URL.revokeObjectURL(u));photoUrls=[];
+    const grid=$('#lea-photo-grid');grid.replaceChildren();
+    $('#lea-photo-count').textContent=checkinPhotos.length+' / 4';
+    checkinPhotos.forEach((p,i)=>{
+      const url=URL.createObjectURL(p.blob);photoUrls.push(url);
+      const fig=document.createElement('figure');fig.className='photo-item';
+      const img=document.createElement('img');img.src=url;img.alt='Progress photo '+(i+1);img.loading='lazy';
+      const cap=document.createElement('figcaption'),save=document.createElement('a'),remove=document.createElement('button');
+      save.href=url;save.download='lea-progress-'+checkinDate+'-'+(i+1)+'.'+(p.blob.type==='image/png'?'png':p.blob.type==='image/webp'?'webp':'jpg');save.textContent='Download';
+      remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{checkinPhotos.splice(i,1);checkinDirty=true;checkinMsg('Photo removed from draft. Save check-in to apply.');renderPhotos()});
+      cap.append(save,remove);fig.append(img,cap);grid.append(fig);
+    });
+    $('#lea-camera').disabled=checkinPhotos.length>=4||checkinLoading;
+    $('#lea-gallery').disabled=checkinPhotos.length>=4||checkinLoading;
+    icons();
+  }
+  async function renderCheckinList(){
+    try{
+      const all=await dbAction('readonly',s=>s.getAll());
+      const list=$('#lea-checkin-list');list.replaceChildren();
+      if(!all.length){const p=document.createElement('p');p.className='muted';p.textContent='No saved check-ins yet.';list.append(p);return;}
+      all.sort((a,b)=>b.date.localeCompare(a.date)).forEach(item=>{
+        const b=document.createElement('button');b.type='button';
+        const top=document.createElement('b');top.textContent=item.date;
+        const sub=document.createElement('div');sub.className='muted';
+        sub.textContent=[item.weight!==null&&item.weight!==undefined?item.weight+' kg':null,item.waist!==null&&item.waist!==undefined?item.waist+' cm waist':null,(item.photos||[]).length+' photo(s)'].filter(Boolean).join(' · ');
+        b.append(top,sub);b.addEventListener('click',()=>selectCheckinDate(item.date));list.append(b)
+      });
+    }catch(e){checkinMsg('Could not load check-in history: '+e.message);}
+  }
+  async function selectCheckinDate(d,force=false){
+    if(!d||checkinLoading)return;
+    if(checkinDirty&&!force&&!window.confirm('Discard unsaved changes and open this date?')){$('#lea-checkin-date').value=checkinDate;return}
+    const op=++checkinOp;checkinLoading=true;checkinDate=d;$('#lea-checkin-date').value=d;
+    $('#lea-save-checkin').disabled=true;renderPhotos();
+    try{
+      const item=await dbAction('readonly',s=>s.get(d));
+      if(op!==checkinOp)return;
+      $('#lea-checkin-weight').value=item?.weight??'';$('#lea-checkin-waist').value=item?.waist??'';$('#lea-checkin-notes').value=item?.notes??'';
+      checkinPhotos=Array.isArray(item?.photos)?item.photos.slice():[];checkinDirty=false;
+      $('#lea-delete-checkin').disabled=!item;
+      checkinMsg(item?'Saved check-in for '+d+'.':'Add an optional photo or measurement, then save.');
+      $('#lea-photo-status').textContent='';
+    }catch(e){checkinPhotos=[];$('#lea-checkin-weight').value='';$('#lea-checkin-waist').value='';$('#lea-checkin-notes').value='';checkinMsg(e.message+' Check-ins cannot be saved until storage is available.');}
+    finally{if(op===checkinOp){checkinLoading=false;$('#lea-save-checkin').disabled=false;renderPhotos();}}
+  }
+  async function openCheckin(d){
+    $('#lea-day-content').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=true;$('#lea-checkin-panel').hidden=false;
+    await selectCheckinDate(d||dateFor(todayIndex));await renderCheckinList();
+  }
+  async function makePhoto(file){
+    if(!file||!file.type.startsWith('image/')||file.size>25*1024*1024)throw Error('Choose an image smaller than 25 MB.');
+    // Decode, downscale and re-encode locally to reduce storage and strip EXIF metadata.
+    const source=await createImageBitmap(file);
+    try{
+      const ratio=Math.min(1,1600/Math.max(source.width,source.height));
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(source.width*ratio));canvas.height=Math.max(1,Math.round(source.height*ratio));
+      const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image processing is unavailable.');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+      const blob=await new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(Error('Cannot save this photo.')),'image/jpeg',.84));
+      return {blob};
+    }finally{source.close()}
+  }
+  async function addPhotos(files){
+    if(checkinLoading)return;
+    checkinLoading=true;renderPhotos();$('#lea-save-checkin').disabled=true;
+    let accepted=0,issue='';
+    try{
+      for(const file of Array.from(files).slice(0,4-checkinPhotos.length)){
+        try{checkinPhotos.push(await makePhoto(file));accepted++}catch(e){issue='One image could not be processed. Try a JPG or PNG under 25 MB.'}
+      }
+      if(accepted){checkinDirty=true;checkinMsg('Photo added to draft. Tap Save check-in to keep it.')}
+      $('#lea-photo-status').textContent=issue|| (accepted?accepted+' photo(s) added.':'No photo added.');
+    }finally{checkinLoading=false;$('#lea-save-checkin').disabled=false;renderPhotos()}
+  }
+  async function saveCheckin(){
+    if(checkinLoading||!checkinDate)return;
+    const weight=$('#lea-checkin-weight'),waist=$('#lea-checkin-waist'),notes=$('#lea-checkin-notes').value.trim();
+    if(!weight.checkValidity()||!waist.checkValidity()){checkinMsg('Enter a valid positive measurement or leave it blank.');return}
+    const record={date:checkinDate,weight:weight.value===''?null:Number(weight.value),waist:waist.value===''?null:Number(waist.value),notes,photos:checkinPhotos.slice(),updatedAt:Date.now()};
+    if(record.weight===null&&record.waist===null&&!notes&&!record.photos.length){checkinMsg('Add a measurement, note or photo before saving.');return}
+    $('#lea-save-checkin').disabled=true;checkinLoading=true;
+    try{await dbAction('readwrite',s=>s.put(record));checkinDirty=false;$('#lea-delete-checkin').disabled=false;checkinMsg('Check-in saved on this device.');await renderCheckinList()}
+    catch(e){checkinMsg('Unable to save the check-in: '+e.message+'. Do not close the page until you save or download your photo.')}
+    finally{checkinLoading=false;$('#lea-save-checkin').disabled=false;renderPhotos()}
+  }
+  $('#lea-camera').addEventListener('click',()=>$('#lea-camera-input').click());
+  $('#lea-gallery').addEventListener('click',()=>$('#lea-gallery-input').click());
+  for(const id of ['lea-camera-input','lea-gallery-input'])$('#'+id).addEventListener('change',e=>{const files=Array.from(e.target.files||[]);e.target.value='';addPhotos(files)});
+  for(const id of ['lea-checkin-weight','lea-checkin-waist','lea-checkin-notes'])$('#'+id).addEventListener('input',()=>{checkinDirty=true;checkinMsg('Unsaved changes.')});
+  $('#lea-checkin-date').addEventListener('change',e=>selectCheckinDate(e.target.value));
+  $('#lea-save-checkin').addEventListener('click',saveCheckin);
+  $('#lea-delete-checkin').addEventListener('click',async()=>{
+    if(!checkinDate||checkinLoading||!window.confirm('Delete this saved check-in and all its local photos? This cannot be undone.'))return;
+    try{await dbAction('readwrite',s=>s.delete(checkinDate));checkinDirty=false;await selectCheckinDate(checkinDate,true);await renderCheckinList();checkinMsg('Check-in deleted.')}
+    catch(e){checkinMsg('Could not delete the check-in: '+e.message)}
   });
   $('#lea-search').addEventListener('input',renderProjects);
   setInterval(()=>{Object.entries(states).forEach(([k,s])=>{if(s.end&&remain(s)===0){s.end=0;s.left=0;beep();persist();const [d,i]=k.split('-').map(Number);if(day===d&&open===i&&tab==='fitness'){const b=root.querySelector('[data-start="'+i+'"]');if(b)b.textContent=plan[d].items[i].kind==='time'?'Start timer':'Start rest';const st=$('#lea-status-'+i);if(st)st.textContent='Time is up!'}}});if(tab==='fitness'&&open>=0){const el=$('#lea-time-'+open);if(el)el.textContent=fmt(remain(get(day,open))) }},250);
