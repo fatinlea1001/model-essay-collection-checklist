@@ -7,13 +7,10 @@
     #lea-hub-demo button{border:1px solid var(--line);background:#2b2b2b;color:#f3f3f3;padding:10px 14px;border-radius:10px;min-height:44px}
     #lea-hub-demo button:focus-visible,#lea-hub-demo input:focus-visible,#lea-hub-demo select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
     #lea-hub-demo button.on,#lea-hub-demo button.primary{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:650}
-    #lea-hub-demo .brand{display:flex;align-items:center;gap:10px;padding:20px 22px 14px}
+    #lea-hub-demo .brand{display:flex;align-items:center;gap:10px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
     #lea-hub-demo .mark{width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:20px}
     #lea-hub-demo .brand strong{font-size:19px;letter-spacing:-.5px}
     #lea-hub-demo .muted{color:var(--sub);font-size:13px}
-    #lea-hub-demo .nav{padding:0 20px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-bottom:1px solid var(--line)}
-    #lea-hub-demo .nav button{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:none}
-    #lea-hub-demo .nav button.on{background:#343434;color:var(--mint)}
     #lea-hub-demo main{padding:20px;min-height:510px}
     #lea-hub-demo h2,#lea-hub-demo h3,#lea-hub-demo p{margin:0}
     #lea-hub-demo h2{font-size:26px;line-height:1.15;letter-spacing:-.8px}
@@ -55,17 +52,13 @@
     #lea-hub-demo .project .info b{overflow-wrap:anywhere}
     #lea-hub-demo .project .picon{color:var(--mint)}
     #lea-hub-demo .search{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#fff}
-    #lea-hub-demo .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-    #lea-hub-demo .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left;padding:15px}
-    #lea-hub-demo .tile strong{font-size:24px;color:var(--mint);display:block}
     #lea-hub-demo .notice{font-size:12px;color:var(--sub);margin-top:16px}
     #lea-hub-demo [hidden]{display:none!important}
     #lea-hub-demo svg{width:19px;height:19px;flex-shrink:0}
-    @media(max-width:420px){#lea-hub-demo main{padding:14px}#lea-hub-demo .brand{padding:16px}#lea-hub-demo .nav{padding:0 12px 12px}#lea-hub-demo .nav button{font-size:13px;gap:4px;padding:9px 5px}#lea-hub-demo .week{gap:3px}#lea-hub-demo .week button{font-size:10px}#lea-hub-demo .exhead{padding:13px 11px;gap:8px}#lea-hub-demo .exbody{padding:0 11px 12px}#lea-hub-demo h2{font-size:23px}#lea-hub-demo .hero{padding:16px}}
+    @media(max-width:420px){#lea-hub-demo main{padding:14px}#lea-hub-demo .brand{padding:16px}#lea-hub-demo .week{gap:3px}#lea-hub-demo .week button{font-size:10px}#lea-hub-demo .exhead{padding:13px 11px;gap:8px}#lea-hub-demo .exbody{padding:0 11px 12px}#lea-hub-demo h2{font-size:23px}#lea-hub-demo .hero{padding:16px}}
   #lea-hub-demo{max-width:900px;margin:25px auto;background:#101010;color:#fff;--mint:#fff;--ink:#101010;--panel:#1b1b1b;--line:#343434;--sub:#b5b5b5}
     #lea-hub-demo .hero{background:#222;border-color:#404040}
     #lea-hub-demo .brand{padding-top:24px}
-    #lea-hub-demo .nav button.on{background:#ededed;color:#111}
     #lea-hub-demo .smallmark{background:#333!important;color:white!important}
     #lea-hub-demo .eyebrow{color:#ccc}
     #lea-hub-demo .timer{background:#111;border-color:#404040}
@@ -90,24 +83,8 @@
 #lea-hub-demo #lea-checkin-list button{width:100%;text-align:left}
 @media(max-width:440px){#lea-hub-demo .fitness-nav{gap:5px}#lea-hub-demo .fitness-nav button{padding:8px 9px;font-size:13px}#lea-hub-demo .checkin-card{padding:12px}#lea-hub-demo .line h2{font-size:22px}}
 </style>
-  <div class="brand"><div class="mark">L.</div><div><strong>Lea's Hub</strong><div class="muted">Personal dashboard</div></div></div>
-  <nav class="nav" aria-label="Main navigation">
-    <button type="button" data-tab="home"><i data-lucide="house" aria-hidden="true"></i> Home</button>
-    <button type="button" data-tab="projects"><i data-lucide="folder" aria-hidden="true"></i> My Projects</button>
-    <button type="button" data-tab="fitness" class="on"><i data-lucide="dumbbell" aria-hidden="true"></i> Fitness</button>
-  </nav>
+  <div class="brand"><div class="mark">L.</div><div><strong>Lea's Hub</strong><div class="muted">Fitness tracker</div></div></div>
   <main>
-    <section id="lea-home" hidden>
-      <div class="hero"><div class="eyebrow"><span id="lea-today"></span></div><h2>Good to see you, Lea.</h2><p class="muted">Your projects and training, all in one place.</p><button class="primary" data-tab="fitness">Open today's workout</button></div>
-      <div class="tiles"><button class="tile" data-tab="projects"><strong>6</strong>GitHub projects<div class="muted">2 accounts</div></button><button class="tile" data-tab="fitness"><strong>3</strong>Strength days<div class="muted">Weekly programme</div></button></div>
-      <div class="sectionlabel">YOUR WEEK</div><div id="lea-home-week"></div>
-    </section>
-    <section id="lea-projects" hidden>
-      <h2>My projects</h2><p class="muted">6 repositories across 2 GitHub accounts</p>
-      <input class="search" id="lea-search" aria-label="Search projects" placeholder="Search your projects…" style="margin-top:16px"/>
-      <div class="projectlist" id="lea-projectlist"></div>
-      <p class="notice"><span id="lea-repo-status">Showing last known repositories.</span></p>
-    </section>
     <section id="lea-fitness">
       <div class="line"><div><div class="eyebrow">My training</div><h2>Weekly workout</h2></div><div class="fitness-nav"><button type="button" id="lea-checkin-open">Check-in</button><button type="button" id="lea-history">History</button></div></div>
       <div class="week" id="lea-week" aria-label="Workout day"></div>
@@ -129,19 +106,15 @@
     {d:'Sat',name:'Easy cardio',meta:'20 min · Optional',items:[exercise('Comfortable walk','time',1,20,0,1200,'Keep a comfortable pace.')]},
     {d:'Sun',name:'Recovery',meta:'Rest day',items:[exercise('Gentle stretches','time',1,5,0,300,'Optional stretching or full rest.')]}
   ];
-  let projects=[['STI English Dashboard','fatinlea1001','sti-english-dashboard','chart-no-axes-combined'],['Language Games','fatinlea1001','language-games','gamepad-2'],['Model Essay Collection Checklist','fatinlea1001','model-essay-collection-checklist','clipboard-list'],['Koleksi Soalan Prinsip Akaun','fatinlea1001','koleksi-soalan-prinsip-akaun','book-open'],['Novel Project 1','fatinlea1001','novelproject1','book-open'],['Ellie & Léo','ellie-falcon','Novel1LeoEllie','book-heart']];
   const localDate=new Date(),todayIndex=(localDate.getDay()+6)%7;
   const dateFor=d=>{const x=new Date(localDate);x.setDate(x.getDate()-todayIndex+d);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
-  $('#lea-today').textContent=localDate.toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long'});
   const prefix='leas-hub:v1:',stateKey=prefix+'draft:'+dateFor(0);
   function load(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
   function persist(){try{localStorage.setItem(stateKey,JSON.stringify(states));localStorage.setItem(prefix+'history',JSON.stringify(history))}catch(e){console.warn(e)}}
-  let day=todayIndex,open=0,history=load(prefix+'history',[]),states=load(stateKey,{}),tab='fitness';
+  let day=todayIndex,open=0,history=load(prefix+'history',[]),states=load(stateKey,{});
   let audioCtx;
   function prepareAudio(){try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch{}}
   function beep(){try{if(audioCtx?.state==='running'){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=740;g.gain.value=.09;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.23)}}catch{}}
-  const siteToday=()=>{day=todayIndex;open=0;switchTab('fitness')};
-  $('#lea-home .hero button').dataset.today='yes';
   const icon=n=>'<i data-lucide="'+n+'" aria-hidden="true"></i>';
   const icons=()=>{if(typeof lucide!=='undefined')lucide.createIcons({attrs:{width:18,height:18}})};
   const get=(d,i)=>{const k=d+'-'+i,e=plan[d].items[i];return states[k]??(states[k]={rows:Array.from({length:e.sets},()=>({done:false,reps:e.reps,kg:e.kg})),duration:e.rest,left:e.rest,end:0})};
@@ -149,21 +122,7 @@
   const remain=s=>s.end?Math.max(0,Math.ceil((s.end-Date.now())/1000)):s.left;
   const total=()=>plan[day].items.reduce((n,e,i)=>n+get(day,i).rows.length,0);
   const done=()=>plan[day].items.reduce((n,e,i)=>n+get(day,i).rows.filter(r=>r.done).length,0);
-  function switchTab(t){tab=t;for(const k of ['home','projects','fitness'])$('#lea-'+k).hidden=k!==t;root.querySelectorAll('.nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)});if(t==='home')homeWeek();if(t==='fitness')renderDay();if(t==='projects')renderProjects()}
-  function homeWeek(){$('#lea-home-week').innerHTML=plan.map((p,i)=>'<button data-day="'+i+'" style="width:100%;text-align:left;margin-bottom:5px"><b>'+p.d+'</b> · '+p.name+'</button>').join('')}
   function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  async function refreshRepos(){
-    try{
-      const accounts=['fatinlea1001','ellie-falcon'];
-      const groups=await Promise.all(accounts.map(async owner=>{let all=[];for(let page=1;page<=10;page++){const r=await fetch('https://api.github.com/users/'+owner+'/repos?type=owner&per_page=100&page='+page);if(!r.ok)throw Error('GitHub unavailable');const items=await r.json();all=all.concat(items);if(items.length<100)break}return all}));
-      projects=groups.flat().map(r=>{const prior=projects.find(p=>p[1]===r.owner.login&&p[2]===r.name);return [prior?.[0]??r.name,r.owner.login,r.name,prior?.[3]??'folder',r.updated_at,r.homepage]});
-      $('#lea-repo-status').textContent='Updated from GitHub';
-      $('#lea-projects .muted').textContent=projects.length+' repositories across 2 GitHub accounts';
-      $('#lea-home .tile strong').textContent=projects.length;
-      if(tab==='projects')renderProjects();
-    }catch{$('#lea-repo-status').textContent='Showing known repositories; live refresh unavailable.'}
-  }
-  function renderProjects(){const q=$('#lea-search').value.toLowerCase();$('#lea-projectlist').innerHTML=projects.filter(p=>p.join(' ').toLowerCase().includes(q)).map(p=>'<div class="project"><div class="picon">'+icon(p[3])+'</div><div class="info"><b>'+esc(p[0])+'</b><div class="muted">'+esc(p[1])+'</div></div><a target="_blank" rel="noopener noreferrer" href="https://github.com/'+encodeURIComponent(p[1])+'/'+encodeURIComponent(p[2])+'">GitHub</a></div>').join('')||'<p class="muted">No matching projects.</p>';icons()}
   function renderDay(){
     $('#lea-checkin-panel').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=false;$('#lea-day-content').hidden=false;
     $('#lea-week').innerHTML=plan.map((p,i)=>'<button type="button" data-day="'+i+'" '+(day===i?'class="on" aria-pressed="true"':'aria-pressed="false"')+'><b>'+p.d+'</b><span>'+([0,2,4].includes(i)?'Lift':[1,5].includes(i)?'Walk':'Rest')+'</span></button>').join('');
@@ -223,8 +182,8 @@
  }
  function showHistory(){$('#lea-checkin-panel').hidden=true;$('#lea-week').hidden=false;$('#lea-day-content').hidden=true;$('#lea-history-panel').hidden=false;$('#lea-history-list').innerHTML=history.length?history.map(h=>'<div class="project"><div class="info"><b>'+esc(h.name)+'</b><div class="muted">'+esc(h.date)+' · '+Number(h.done)+'/'+Number(h.total)+' completed</div></div></div>').join(''):'<p class="muted" style="margin:15px 0">No saved workouts yet. Complete a few sets, then save your workout.</p>'}
   root.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-    prepareAudio();if(d.today){siteToday();return}if(d.tab){switchTab(d.tab);return}
-    if(d.day!==undefined){day=Number(d.day);open=day===0?1:0;switchTab('fitness');return}
+    prepareAudio();
+    if(d.day!==undefined){day=Number(d.day);open=day===0?1:0;renderDay();return}
     if(d.open!==undefined){open=open===Number(d.open)?-1:Number(d.open);renderDay();return}
     if(d.start!==undefined){const i=Number(d.start),s=get(day,i);if(s.end){s.left=remain(s);s.end=0}else{s.left=s.left||s.duration;s.end=Date.now()+s.left*1000}renderDay();return}
     if(d.reset!==undefined){const s=get(day,Number(d.reset));s.left=s.duration;s.end=0;renderDay();return}
@@ -359,9 +318,8 @@
     try{await dbAction('readwrite',s=>s.delete(checkinDate));checkinDirty=false;await selectCheckinDate(checkinDate,true);await renderCheckinList();checkinMsg('Check-in deleted.')}
     catch(e){checkinMsg('Could not delete the check-in: '+e.message)}
   });
-  $('#lea-search').addEventListener('input',renderProjects);
-  setInterval(()=>{Object.entries(states).forEach(([k,s])=>{if(s.end&&remain(s)===0){s.end=0;s.left=0;beep();persist();const [d,i]=k.split('-').map(Number);if(day===d&&open===i&&tab==='fitness'){const b=root.querySelector('[data-start="'+i+'"]');if(b)b.textContent=plan[d].items[i].kind==='time'?'Start timer':'Start rest';const st=$('#lea-status-'+i);if(st)st.textContent='Time is up!'}}});if(tab==='fitness'&&open>=0){const el=$('#lea-time-'+open);if(el)el.textContent=fmt(remain(get(day,open))) }},250);
-  renderDay();icons();refreshRepos();setInterval(persist,1000);
+  setInterval(()=>{Object.entries(states).forEach(([k,s])=>{if(s.end&&remain(s)===0){s.end=0;s.left=0;beep();persist();const [d,i]=k.split('-').map(Number);if(day===d&&open===i){const b=root.querySelector('[data-start="'+i+'"]');if(b)b.textContent=plan[d].items[i].kind==='time'?'Start timer':'Start rest';const st=$('#lea-status-'+i);if(st)st.textContent='Time is up!'}}});if(open>=0){const el=$('#lea-time-'+open);if(el)el.textContent=fmt(remain(get(day,open))) }},250);
+  renderDay();icons();setInterval(persist,1000);
 })();
 </script>
 </body></html>
