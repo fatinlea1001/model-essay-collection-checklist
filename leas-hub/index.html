@@ -113,7 +113,13 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
 #lea-hub-demo .chart-row{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px;margin:10px 0;font-size:13px}
 #lea-hub-demo .chart-track{height:10px;border-radius:8px;background:#343434;overflow:hidden}
 #lea-hub-demo .chart-fill{height:100%;background:#fff;border-radius:8px}
-#lea-hub-demo .trend{width:100%;height:140px;display:block;margin-top:8px}
+#lea-hub-demo .trend{width:100%;display:block;margin-top:8px;height:auto;min-height:110px}
+#lea-hub-demo .programme-date{border-bottom:1px solid var(--line);padding:16px 0;min-height:58px}
+#lea-hub-demo .programme-date:last-child{border-bottom:0}
+#lea-hub-demo .programme-date p{white-space:pre-wrap;margin:8px 0 0}
+#lea-hub-demo .chart-latest{font-size:20px;font-weight:650;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+#lea-hub-demo .trend text{fill:#b3b3b3;font:12px system-ui,sans-serif}
+#lea-hub-demo .trend circle{fill:#fff}
 #lea-hub-demo .date-heading{margin-bottom:12px}
 @media(max-width:440px){#lea-hub-demo .journal-nav{padding:10px 14px}#lea-hub-demo .journal-card{padding:13px}#lea-hub-demo .meal-row{grid-template-columns:minmax(0,1fr) 108px}#lea-hub-demo .datebar button{padding:8px}}
 </style>
@@ -123,26 +129,31 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     <div class="datebar"><button type="button" id="lea-prev-date" aria-label="Previous day">‹</button><input type="date" id="lea-journal-date" class="search" aria-label="Journal date"><button type="button" id="lea-next-date" aria-label="Next day">›</button><button type="button" id="lea-current-date">Today</button></div>
     <section id="lea-today-view">
       <div class="date-heading"><h2 id="lea-day-title">Daily journal</h2><p class="muted" id="lea-date-label"></p></div>
-      <div class="journal-card"><div class="line"><div><h3 id="lea-today-workout">Workout</h3><p class="muted" id="lea-workout-summary"></p></div><button type="button" class="primary" id="lea-open-workout">Workout</button></div></div>
       <div class="journal-card"><div class="line"><h3>Steps</h3><span class="muted">Manual entry</span></div><label>Daily step count<input type="number" min="0" max="200000" step="1" inputmode="numeric" class="search" id="lea-steps" placeholder="Enter steps"></label></div>
       <div class="journal-card"><h3>Meals</h3><div id="lea-meal-inputs"></div><div class="line meal-total"><strong>Daily total</strong><b id="lea-cal-total" aria-live="polite">—</b></div></div>
-      <div class="journal-card"><div class="line"><div><h3>Measurements, photos &amp; notes</h3><p class="muted" id="lea-checkin-summary">Optional daily check-in</p></div><button type="button" id="lea-open-daily-checkin">Open</button></div></div>
       <p class="notice" role="status" id="lea-journal-status">Meals and steps save automatically on this device. Google Sheets sync currently covers workouts only.</p>
     </section>
     <section id="lea-progress-view" hidden>
-      <h2>Progress</h2><p class="muted">Your saved daily records. Meal, step and check-in entries are local to this browser.</p>
-      <div class="journal-summary"><div class="journal-card"><div class="muted">Workouts saved</div><div class="metric" id="lea-workout-count">0</div></div><div class="journal-card"><div class="muted">Days with step logs</div><div class="metric" id="lea-step-count">0</div></div></div>
-      <div class="journal-card"><h3>Steps · Recent entries</h3><div id="lea-step-chart"></div></div>
-      <div class="journal-card"><h3>Weight · Recent entries</h3><div id="lea-weight-chart"></div></div>
+      <h2>Progress</h2><p class="muted">Your saved records on this device.</p>
+      <div class="journal-card"><h3>Weight</h3><div id="lea-weight-chart"></div></div>
+      <div class="journal-card"><h3>Calories</h3><p class="muted">Logged daily totals; incomplete days may be partial.</p><div id="lea-calorie-chart"></div></div>
+      <div class="journal-card"><h3>Steps</h3><div id="lea-step-chart"></div></div>
+      <h2 style="margin-top:22px">Measurements</h2><p class="muted">Centimetres (cm)</p>
+      <div class="journal-card"><h3>Bust</h3><div id="lea-bust-chart"></div></div>
+      <div class="journal-card"><h3>Waist</h3><div id="lea-waist-chart"></div></div>
+      <div class="journal-card"><h3>Hips</h3><div id="lea-hips-chart"></div></div>
+      <div class="journal-card"><h3>Thigh</h3><div id="lea-thigh-chart"></div></div>
+      <div class="journal-card"><h3>Arms</h3><div id="lea-arms-chart"></div></div>
+      <button type="button" id="lea-open-daily-checkin" style="width:100%;margin-bottom:18px">Manage private check-ins</button>
       <h3>Daily records</h3><div id="lea-date-history" class="log-list"></div>
       <button type="button" id="lea-open-history" style="width:100%">Workout history &amp; Google Sheets</button>
       <button type="button" id="lea-export-journal" style="width:100%;margin-top:8px">Export daily records (CSV)</button>
     </section>
     <section id="lea-fitness" hidden>
-      <div id="lea-programme-title" class="line"><div><h2>Weekly programme</h2><p class="muted" id="lea-programme-date"></p></div></div>
+      <div id="lea-programme-title" class="line"><div><h2>Programme</h2><p class="muted" id="lea-programme-date"></p></div></div>
       <div class="week" id="lea-week" aria-label="Workout day"></div>
       <div id="lea-day-content"></div>
-      <section id="lea-checkin-panel" hidden aria-labelledby="lea-checkin-title"><div class="line"><div><h2 id="lea-checkin-title">Daily check-in</h2><p class="muted">Measurements and optional progress photos.</p></div><button type="button" id="lea-checkin-back">Done</button></div><div class="checkin-card"><label for="lea-checkin-date">Date</label><input type="date" id="lea-checkin-date" class="search" readonly><div class="measure-grid"><label>Weight (kg)<input id="lea-checkin-weight" type="number" inputmode="decimal" min="1" max="500" step="0.1" class="search" placeholder="Optional"></label><label>Waist (cm)<input id="lea-checkin-waist" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label></div><label for="lea-checkin-notes">Notes</label><textarea id="lea-checkin-notes" rows="3" class="search" placeholder="Optional notes"></textarea></div><div class="checkin-card"><div class="line"><h3>Progress photos</h3><span class="muted" id="lea-photo-count">0 / 4</span></div><p class="muted">Optional. Photos stay in this browser and are never uploaded to GitHub or Google Sheets.</p><div class="photo-grid" id="lea-photo-grid"></div><input id="lea-camera-input" type="file" accept="image/*" capture="user" hidden><input id="lea-gallery-input" type="file" accept="image/*" multiple hidden><div class="photo-actions"><button id="lea-camera" type="button" class="primary"><i data-lucide="camera" aria-hidden="true"></i> Take photo</button><button id="lea-gallery" type="button"><i data-lucide="image" aria-hidden="true"></i> Gallery</button></div><p class="notice" id="lea-photo-status" aria-live="polite"></p></div><button id="lea-save-checkin" class="primary" style="width:100%" type="button">Save check-in</button><p id="lea-checkin-status" class="notice" aria-live="polite">Saved on this device only until a measurement-sync feature is added.</p><div class="line" style="margin-top:18px"><h3>Previous check-ins</h3><button id="lea-delete-checkin" type="button">Delete this day</button></div><div id="lea-checkin-list" class="projectlist"></div></section><div id="lea-history-panel" hidden><h3>Workout history</h3><div id="lea-history-list"></div><div class="line" style="margin-top:14px;flex-wrap:wrap"><button id="lea-export">Export set records</button><button id="lea-sync-settings">Google Sheets</button></div><div id="lea-sync-panel" hidden style="margin-top:14px"><h3>Google Sheets connection</h3><p class="muted">Connect your private fitness database using its deployed Apps Script URL and connection key. The key is kept in this tab only.</p><label style="display:block;margin-top:10px">Apps Script web app URL<input class="search" id="lea-endpoint" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"></label><label style="display:block;margin-top:10px">Private connection key<input class="search" id="lea-key" type="password" placeholder="Paste the key from your spreadsheet" autocomplete="off"></label><div class="line" style="margin-top:10px;flex-wrap:wrap"><button id="lea-sync" class="primary">Connect &amp; sync</button><button id="lea-disconnect">Disconnect</button></div><a style="display:inline-block;color:#fff;margin-top:10px;font-size:14px" href="https://github.com/fatinlea1001/model-essay-collection-checklist/blob/main/leas-hub/AppsScriptBackend.gs" target="_blank" rel="noopener noreferrer">Apps Script backend source</a><p class="notice" id="lea-sync-status"></p></div><button id="lea-back" style="margin-top:13px">Back to progress</button></div>
+      <section id="lea-checkin-panel" hidden aria-labelledby="lea-checkin-title"><div class="line"><div><h2 id="lea-checkin-title">Daily check-in</h2><p class="muted">Measurements and optional progress photos.</p></div><button type="button" id="lea-checkin-back">Done</button></div><div class="checkin-card"><label for="lea-checkin-date">Date</label><input type="date" id="lea-checkin-date" class="search" readonly><div class="measure-grid"><label>Weight (kg)<input id="lea-checkin-weight" type="number" inputmode="decimal" min="1" max="500" step="0.1" class="search" placeholder="Optional"></label><label>Bust (cm)<input id="lea-checkin-bust" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label><label>Waist (cm)<input id="lea-checkin-waist" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label><label>Hips (cm)<input id="lea-checkin-hips" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label><label>Thigh (cm)<input id="lea-checkin-thigh" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label><label>Arms (cm)<input id="lea-checkin-arms" type="number" inputmode="decimal" min="1" max="400" step="0.1" class="search" placeholder="Optional"></label></div><label for="lea-checkin-notes">Notes</label><textarea id="lea-checkin-notes" rows="3" class="search" placeholder="Optional notes"></textarea></div><div class="checkin-card"><div class="line"><h3>Progress photos</h3><span class="muted" id="lea-photo-count">0 / 4</span></div><p class="muted">Optional. Photos stay in this browser and are never uploaded to GitHub or Google Sheets.</p><div class="photo-grid" id="lea-photo-grid"></div><input id="lea-camera-input" type="file" accept="image/*" capture="user" hidden><input id="lea-gallery-input" type="file" accept="image/*" multiple hidden><div class="photo-actions"><button id="lea-camera" type="button" class="primary"><i data-lucide="camera" aria-hidden="true"></i> Take photo</button><button id="lea-gallery" type="button"><i data-lucide="image" aria-hidden="true"></i> Gallery</button></div><p class="notice" id="lea-photo-status" aria-live="polite"></p></div><button id="lea-save-checkin" class="primary" style="width:100%" type="button">Save check-in</button><p id="lea-checkin-status" class="notice" aria-live="polite">Saved on this device only until a measurement-sync feature is added.</p><div class="line" style="margin-top:18px"><h3>Previous check-ins</h3><button id="lea-delete-checkin" type="button">Delete this day</button></div><div id="lea-checkin-list" class="projectlist"></div></section><div id="lea-history-panel" hidden><h3>Workout history</h3><div id="lea-history-list"></div><div class="line" style="margin-top:14px;flex-wrap:wrap"><button id="lea-export">Export set records</button><button id="lea-sync-settings">Google Sheets</button></div><div id="lea-sync-panel" hidden style="margin-top:14px"><h3>Google Sheets connection</h3><p class="muted">Connect your private fitness database using its deployed Apps Script URL and connection key. The key is kept in this tab only.</p><label style="display:block;margin-top:10px">Apps Script web app URL<input class="search" id="lea-endpoint" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"></label><label style="display:block;margin-top:10px">Private connection key<input class="search" id="lea-key" type="password" placeholder="Paste the key from your spreadsheet" autocomplete="off"></label><div class="line" style="margin-top:10px;flex-wrap:wrap"><button id="lea-sync" class="primary">Connect &amp; sync</button><button id="lea-disconnect">Disconnect</button></div><a style="display:inline-block;color:#fff;margin-top:10px;font-size:14px" href="https://github.com/fatinlea1001/model-essay-collection-checklist/blob/main/leas-hub/AppsScriptBackend.gs" target="_blank" rel="noopener noreferrer">Apps Script backend source</a><p class="notice" id="lea-sync-status"></p></div><button id="lea-back" style="margin-top:13px">Back to progress</button></div>
     </section>
   </main>
 </div>
@@ -159,6 +170,15 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     {d:'Sat',name:'Easy cardio',meta:'20 min · Optional',items:[exercise('Comfortable walk','time',1,20,0,1200,'Keep a comfortable pace.')]},
     {d:'Sun',name:'Recovery',meta:'Rest day',items:[exercise('Gentle stretches','time',1,5,0,300,'Optional stretching or full rest.')]}
   ];
+  // Date-specific programme entries, maintained through GitHub. Empty dates are intentional.
+  const programmeByDate={};
+  function renderProgramme(){
+    $('#lea-programme-title').hidden=false;$('#lea-programme-date').textContent=shortDate(weekStart)+' – '+shortDate(shiftDate(weekStart,6));
+    $('#lea-checkin-panel').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=true;$('#lea-day-content').hidden=false;
+    const panel=document.createElement('div');panel.className='journal-card';
+    for(let i=0;i<7;i++){const date=shiftDate(weekStart,i),row=document.createElement('div');row.className='programme-date';const label=document.createElement('b');label.textContent=parseDate(date).toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'});row.append(label);const entry=programmeByDate[date];if(entry){const p=document.createElement('p');p.textContent=entry;row.append(p)}panel.append(row)}
+    $('#lea-day-content').replaceChildren(panel);
+  }
   const iso=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');
   const parseDate=d=>new Date(d+'T12:00:00');
   const weekday=d=>(parseDate(d).getDay()+6)%7;
@@ -246,7 +266,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     if(d.open!==undefined){open=open===Number(d.open)?-1:Number(d.open);renderDay();return}
     if(d.start!==undefined){const i=Number(d.start),s=get(day,i);if(s.end){s.left=remain(s);s.end=0}else{s.left=s.left||s.duration;s.end=Date.now()+s.left*1000}renderDay();return}
     if(d.reset!==undefined){const s=get(day,Number(d.reset));s.left=s.duration;s.end=0;renderDay();return}
-    if(b.id==='lea-checkin-back'){navigate('today');return}if(b.id==='lea-export')exportRecords();if(b.id==='lea-sync-settings')settings();if(b.id==='lea-sync')sync();if(b.id==='lea-disconnect')disconnect();
+    if(b.id==='lea-checkin-back'){navigate('progress');return}if(b.id==='lea-export')exportRecords();if(b.id==='lea-sync-settings')settings();if(b.id==='lea-sync')sync();if(b.id==='lea-disconnect')disconnect();
     if(b.id==='lea-back')navigate('progress');
     if(b.id==='lea-save'){if(!done()){$('#lea-save-note').textContent='Complete at least one activity or set first.';return}
        const records=plan[day].items.flatMap((e,i)=>get(day,i).rows.map((r,j)=>[e.name,j+1,e.kind==='strength'?r.reps:null,e.kind==='strength'?r.kg:null,e.kind==='time'?r.reps:null,r.done]));
@@ -260,6 +280,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
 
   // Daily check-ins are isolated from workout sync. Only local IndexedDB
   // stores photos; no network call ever contains a photo or measurement.
+  const measurementFields=['weight','bust','waist','hips','thigh','arms'];
   let checkinDbPromise,checkinPhotos=[],photoUrls=[],checkinDate='',checkinLoading=false,checkinDirty=false,checkinOp=0;
   function checkinDb(){
     if(!checkinDbPromise)checkinDbPromise=new Promise((resolve,reject)=>{
@@ -305,7 +326,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
         const b=document.createElement('button');b.type='button';
         const top=document.createElement('b');top.textContent=item.date;
         const sub=document.createElement('div');sub.className='muted';
-        sub.textContent=[item.weight!==null&&item.weight!==undefined?item.weight+' kg':null,item.waist!==null&&item.waist!==undefined?item.waist+' cm waist':null,(item.photos||[]).length+' photo(s)'].filter(Boolean).join(' · ');
+        sub.textContent=[...measurementFields.filter(k=>item[k]!=null).map(k=>k==='weight'?item[k]+' kg':k+' '+item[k]+' cm'),(item.photos||[]).length+' photo(s)'].join(' · ');
         b.append(top,sub);b.addEventListener('click',()=>changeDate(item.date,'checkin'));list.append(b)
       });
     }catch(e){checkinMsg('Could not load check-in history: '+e.message);}
@@ -318,12 +339,12 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     try{
       const item=await dbAction('readonly',s=>s.get(d));
       if(op!==checkinOp)return;
-      $('#lea-checkin-weight').value=item?.weight??'';$('#lea-checkin-waist').value=item?.waist??'';$('#lea-checkin-notes').value=item?.notes??'';
+      measurementFields.forEach(k=>$('#lea-checkin-'+k).value=item?.[k]??'');$('#lea-checkin-notes').value=item?.notes??'';
       checkinPhotos=Array.isArray(item?.photos)?item.photos.slice():[];checkinDirty=false;
       $('#lea-delete-checkin').disabled=!item;
       checkinMsg(item?'Saved check-in for '+d+'.':'Add an optional photo or measurement, then save.');
       $('#lea-photo-status').textContent='';
-    }catch(e){checkinPhotos=[];$('#lea-checkin-weight').value='';$('#lea-checkin-waist').value='';$('#lea-checkin-notes').value='';checkinMsg(e.message+' Check-ins cannot be saved until storage is available.');}
+    }catch(e){checkinPhotos=[];measurementFields.forEach(k=>$('#lea-checkin-'+k).value='');$('#lea-checkin-notes').value='';checkinMsg(e.message+' Check-ins cannot be saved until storage is available.');}
     finally{if(op===checkinOp){checkinLoading=false;$('#lea-save-checkin').disabled=false;renderPhotos();}}
   }
   async function openCheckin(d){
@@ -357,10 +378,11 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   }
   async function saveCheckin(){
     if(checkinLoading||!checkinDate)return;
-    const weight=$('#lea-checkin-weight'),waist=$('#lea-checkin-waist'),notes=$('#lea-checkin-notes').value.trim();
-    if(!weight.checkValidity()||!waist.checkValidity()){checkinMsg('Enter a valid positive measurement or leave it blank.');return}
-    const record={date:checkinDate,weight:weight.value===''?null:Number(weight.value),waist:waist.value===''?null:Number(waist.value),notes,photos:checkinPhotos.slice(),updatedAt:Date.now()};
-    if(record.weight===null&&record.waist===null&&!notes&&!record.photos.length){checkinMsg('Add a measurement, note or photo before saving.');return}
+    const fields=measurementFields.map(k=>$('#lea-checkin-'+k)),notes=$('#lea-checkin-notes').value.trim();
+    if(fields.some(f=>!f.checkValidity())){checkinMsg('Enter a valid positive measurement or leave it blank.');return}
+    const values=Object.fromEntries(measurementFields.map((k,i)=>[k,fields[i].value===''?null:Number(fields[i].value)]));
+    const record={date:checkinDate,...values,notes,photos:checkinPhotos.slice(),updatedAt:Date.now()};
+    if(measurementFields.every(k=>record[k]===null)&&!notes&&!record.photos.length){checkinMsg('Add a measurement, note or photo before saving.');return}
     $('#lea-save-checkin').disabled=true;checkinLoading=true;
     try{await dbAction('readwrite',s=>s.put(record));checkinDirty=false;$('#lea-delete-checkin').disabled=false;checkinMsg('Check-in saved on this device.');await renderCheckinList()}
     catch(e){checkinMsg('Unable to save the check-in: '+e.message+'. Do not close the page until you save or download your photo.')}
@@ -369,7 +391,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   $('#lea-camera').addEventListener('click',()=>$('#lea-camera-input').click());
   $('#lea-gallery').addEventListener('click',()=>$('#lea-gallery-input').click());
   for(const id of ['lea-camera-input','lea-gallery-input'])$('#'+id).addEventListener('change',e=>{const files=Array.from(e.target.files||[]);e.target.value='';addPhotos(files)});
-  for(const id of ['lea-checkin-weight','lea-checkin-waist','lea-checkin-notes'])$('#'+id).addEventListener('input',()=>{checkinDirty=true;checkinMsg('Unsaved changes.')});
+  for(const id of [...measurementFields.map(k=>'lea-checkin-'+k),'lea-checkin-notes'])$('#'+id).addEventListener('input',()=>{checkinDirty=true;checkinMsg('Unsaved changes.')});
   
   $('#lea-save-checkin').addEventListener('click',saveCheckin);
   $('#lea-delete-checkin').addEventListener('click',async()=>{
@@ -396,18 +418,10 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     const j=journals[selectedDate]||{};
     $('#lea-day-title').textContent=selectedDate===todayDate()?'Today’s journal':'Daily journal';
     $('#lea-date-label').textContent=prettyDate(selectedDate);
-    $('#lea-today-workout').textContent=plan[day].name;
-    const count=history.filter(x=>x.date===selectedDate).length;
-    $('#lea-workout-summary').textContent=count?count+' saved workout'+(count===1?'':'s')+' · '+plan[day].meta:plan[day].meta;
     $('#lea-steps').value=j.steps??'';
     mealTypes.forEach((m,i)=>{$('#lea-kcal-'+i).value=j.meals?.[m]?.kcal??''});
     displayTotal(j);
     $('#lea-journal-status').textContent='Meals and steps save automatically on this device. Google Sheets sync currently covers workouts only.';
-    $('#lea-checkin-summary').textContent='Optional daily check-in';
-    const date=selectedDate;dbAction('readonly',s=>s.get(date)).then(item=>{
-      if(selectedDate!==date||view!=='today')return;
-      if(item)$('#lea-checkin-summary').textContent=[item.weight!=null?item.weight+' kg':null,item.waist!=null?item.waist+' cm waist':null,item.photos?.length?item.photos.length+' photo(s)':null,item.notes?'Notes saved':null].filter(Boolean).join(' · ')||'Check-in saved';
-    }).catch(()=>{});
   }
   function saveJournal(){
     const steps=$('#lea-steps'),cal=mealTypes.map((_,i)=>$('#lea-kcal-'+i));
@@ -429,13 +443,16 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   function navigate(next,skip=false){
     if(!skip&&next!==view&&!allowLeave())return;
     view=next;viewToken++;
-    const tab=next==='checkin'?'today':next==='history'?'progress':next;
+    const tab=['checkin','history'].includes(next)?'progress':next;
     root.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===tab;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
     $('#lea-today-view').hidden=next!=='today';$('#lea-progress-view').hidden=next!=='progress';$('#lea-fitness').hidden=!['programme','checkin','history'].includes(next);
     $('.datebar').hidden=next==='progress'||next==='history';
     $('#lea-journal-date').value=selectedDate;
+    $('#lea-current-date').textContent=next==='programme'?'This week':'Today';
+    $('#lea-prev-date').setAttribute('aria-label',next==='programme'?'Previous week':'Previous day');
+    $('#lea-next-date').setAttribute('aria-label',next==='programme'?'Next week':'Next day');
     if(next==='today')fillJournal();
-    else if(next==='programme')renderDay();
+    else if(next==='programme')renderProgramme();
     else if(next==='progress')renderProgress(viewToken);
     else if(next==='checkin')openCheckin(selectedDate);
     else if(next==='history')showHistory();
@@ -450,56 +467,61 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   }
   root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
   $('#lea-journal-date').addEventListener('change',e=>changeDate(e.target.value));
-  $('#lea-prev-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,-1)));
-  $('#lea-next-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,1)));
-  $('#lea-current-date').addEventListener('click',()=>changeDate(todayDate(),'today'));
-  $('#lea-open-workout').addEventListener('click',()=>navigate('programme'));
+  $('#lea-prev-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,view==='programme'?-7:-1)));
+  $('#lea-next-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,view==='programme'?7:1)));
+  $('#lea-current-date').addEventListener('click',()=>changeDate(todayDate(),view==='programme'?'programme':'today'));
   $('#lea-open-daily-checkin').addEventListener('click',()=>navigate('checkin'));
   $('#lea-open-history').addEventListener('click',()=>navigate('history'));
   function emptyMessage(container,msg){const p=document.createElement('p');p.className='muted';p.textContent=msg;container.append(p)}
-  function showStepsChart(){
-    const el=$('#lea-step-chart');el.replaceChildren();
-    const a=Object.entries(journals).filter(([,j])=>j.steps!=null).sort((a,b)=>a[0].localeCompare(b[0])).slice(-7);
-    if(!a.length){emptyMessage(el,'No steps logged yet.');return}
-    const max=Math.max(1,...a.map(([,j])=>j.steps));
-    a.forEach(([d,j])=>{const row=document.createElement('div');row.className='chart-row';
-      const label=document.createElement('span');label.textContent=shortDate(d);
-      const track=document.createElement('div');track.className='chart-track';const fill=document.createElement('div');fill.className='chart-fill';fill.style.width=100*j.steps/max+'%';track.append(fill);
-      const value=document.createElement('b');value.textContent=numberText(j.steps);row.append(label,track,value);el.append(row)});
+  // Graphs use only recorded observations, with calendar-proportional dates.
+  const dateNumber=d=>Date.parse(d+'T00:00:00Z')/86400000;
+  const dateOfNumber=n=>new Date(n*86400000).toISOString().slice(0,10);
+  const validPoint=p=>typeof p.value==='number'&&Number.isFinite(p.value)&&Number.isFinite(dateNumber(p.date));
+  function showTrend(id,label,unit,points,sharedRange=null){
+    const el=$('#'+id);el.replaceChildren();
+    const a=points.filter(validPoint).sort((x,y)=>x.date.localeCompare(y.date));
+    if(!a.length){emptyMessage(el,'No '+label.toLowerCase()+' entries yet.');return}
+    const latest=document.createElement('div');latest.className='chart-latest';latest.textContent=numberText(a.at(-1).value)+' '+unit;el.append(latest);
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 136');svg.setAttribute('class','trend');svg.setAttribute('role','img');svg.setAttribute('aria-label',label+': '+a.map(p=>p.date+' '+p.value+' '+unit).join(', '));el.append(svg);
+    const add=(tag,attrs,txt,parent=svg)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;parent.append(n);return n};
+    const values=a.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.15,(unit==='kg'||unit==='cm') ? 0.5 : 1);
+    const lo=(unit==='kcal'||unit==='steps')?Math.max(0,min-pad):min-pad,hi=max+pad;
+    const first=dateNumber(a[0].date),last=dateNumber(a.at(-1).date),d0=sharedRange?.[0]??first,d1=sharedRange?.[1]??last;
+    const l=50,r=307,t=10,b=104,x=d=>d1===d0?(l+r)/2:l+(r-l)*(dateNumber(d)-d0)/(d1-d0),y=v=>b-(b-t)*(v-lo)/(hi-lo);
+    const fmtAxis=v=>(unit==='kg'||unit==='cm')?Number(v.toFixed(1)).toLocaleString('en-MY'):Math.round(v).toLocaleString('en-MY');
+    [hi,(lo+hi)/2,lo].forEach(v=>{add('line',{x1:l,x2:r,y1:y(v),y2:y(v),stroke:'#3c3c3c'});add('text',{x:l-6,y:y(v)+4,'text-anchor':'end'},fmtAxis(v))});
+    const ticks=d0===d1?[d0]:d1-d0>3?[d0,Math.floor((d0+d1)/2),d1]:[d0,d1];
+    ticks.forEach((n,i)=>{const date=dateOfNumber(n),crossYear=dateOfNumber(d0).slice(0,4)!==dateOfNumber(d1).slice(0,4),txt=parseDate(date).toLocaleDateString('en-MY',{day:'numeric',month:'short',...(crossYear?{year:'2-digit'}:{})});add('text',{x:x(date),y:127,'text-anchor':ticks.length===1?'middle':i===0?'start':i===ticks.length-1?'end':'middle'},txt)});
+    if(a.length>1)add('polyline',{points:a.map(p=>x(p.date)+','+y(p.value)).join(' '),fill:'none',stroke:'#eee','stroke-width':2,'stroke-linejoin':'round'});
+    for(const p of a){const dot=add('circle',{cx:x(p.date),cy:y(p.value),r:3});add('title',{},p.date+' · '+numberText(p.value)+' '+unit,dot)}
+    emptyMessage(el,'Latest: '+shortDate(a.at(-1).date));
   }
-  function showWeightChart(all){
-    const el=$('#lea-weight-chart');el.replaceChildren();
-    const a=all.filter(c=>c.weight!=null&&Number.isFinite(Number(c.weight))).sort((a,b)=>a.date.localeCompare(b.date)).slice(-10);
-    if(!a.length){emptyMessage(el,'No weight measurements saved yet.');return}
-    if(a.length===1){emptyMessage(el,shortDate(a[0].date)+' · '+a[0].weight+' kg');return}
-    const canvas=document.createElement('canvas');canvas.className='trend';canvas.width=640;canvas.height=240;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Weight measurements: '+a.map(c=>shortDate(c.date)+' '+c.weight+' kg').join(', '));el.append(canvas);
-    const ctx=canvas.getContext('2d');if(!ctx)return;
-    const values=a.map(c=>Number(c.weight)),lo=Math.min(...values)-0.5,hi=Math.max(...values)+0.5;
-    const x=i=>65+i*550/(a.length-1),y=v=>18+(hi-v)*165/(hi-lo);
-    ctx.font='20px system-ui';ctx.fillStyle='#b5b5b5';ctx.strokeStyle='#3c3c3c';ctx.lineWidth=1;
-    [lo,(lo+hi)/2,hi].forEach(v=>{ctx.fillText(v.toFixed(1),3,y(v)+7);ctx.beginPath();ctx.moveTo(65,y(v));ctx.lineTo(615,y(v));ctx.stroke()});
-    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
-    ctx.fillStyle='#fff';values.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),5,0,Math.PI*2);ctx.fill()});
-    ctx.fillStyle='#b5b5b5';ctx.fillText(shortDate(a[0].date),65,225);ctx.textAlign='right';ctx.fillText(shortDate(a.at(-1).date),615,225);
-    emptyMessage(el,'Latest: '+a.at(-1).weight+' kg · '+shortDate(a.at(-1).date));
+  function showProgressCharts(all){
+    const points=(key)=>all.map(c=>({date:c.date,value:typeof c[key]==='number'?c[key]:null})).filter(validPoint);
+    const weight=points('weight'),steps=Object.entries(journals).map(([date,j])=>({date,value:j.steps})).filter(validPoint),calories=Object.entries(journals).map(([date,j])=>({date,value:dailyCalories(j)})).filter(validPoint);
+    const dates=[...weight,...steps,...calories].map(p=>dateNumber(p.date));
+    const range=dates.length?[Math.min(...dates),Math.max(...dates)]:null;
+    showTrend('lea-weight-chart','Weight','kg',weight,range);
+    showTrend('lea-calorie-chart','Calories','kcal',calories,range);
+    showTrend('lea-step-chart','Steps','steps',steps,range);
+    for(const k of measurementFields.filter(k=>k!=='weight'))showTrend('lea-'+k+'-chart',k[0].toUpperCase()+k.slice(1),'cm',points(k));
   }
   async function allCheckins(){try{return await dbAction('readonly',s=>s.getAll())}catch{return null}}
   async function renderProgress(token){
-    $('#lea-workout-count').textContent=history.length;$('#lea-step-count').textContent=Object.values(journals).filter(j=>j.steps!=null).length;
-    showStepsChart();
+    showProgressCharts([]);
     const el=$('#lea-date-history');el.replaceChildren();emptyMessage(el,'Loading…');
     const result=await allCheckins();if(token!==viewToken||view!=='progress')return;
-    const all=result||[];showWeightChart(all);
+    const all=result||[];showProgressCharts(all);
     if(result===null)emptyMessage($('#lea-weight-chart'),'Check-in storage could not be read.');
     const checkins=new Map(all.map(c=>[c.date,c]));
     const dates=[...new Set([...Object.keys(journals),...history.map(x=>x.date),...checkins.keys()])].sort().reverse();
     el.replaceChildren();if(!dates.length){emptyMessage(el,'No saved records yet.');return}
     dates.forEach(d=>{const j=journals[d],c=checkins.get(d),n=history.filter(x=>x.date===d).length;const b=document.createElement('button');b.type='button';
-      const title=document.createElement('b');title.textContent=prettyDate(d);const desc=document.createElement('div');desc.className='muted';desc.textContent=[n?n+' workout(s)':null,j?.steps!=null?numberText(j.steps)+' steps':null,mealCount(j)?mealCount(j)+' meal entries':null,c?.weight!=null?c.weight+' kg':null,c?.photos?.length?c.photos.length+' photo(s)':null,c?.notes?'Notes':null].filter(Boolean).join(' · ')||'Check-in';b.append(title,desc);b.addEventListener('click',()=>changeDate(d,'today'));el.append(b)});
+      const title=document.createElement('b');title.textContent=prettyDate(d);const desc=document.createElement('div');desc.className='muted';desc.textContent=[n?n+' workout(s)':null,j?.steps!=null?numberText(j.steps)+' steps':null,dailyCalories(j)!==null?numberText(dailyCalories(j))+' kcal':null,c?.weight!=null?c.weight+' kg':null,c?.photos?.length?c.photos.length+' photo(s)':null,c?.notes?'Notes':null].filter(Boolean).join(' · ')||'Check-in';b.append(title,desc);b.addEventListener('click',()=>changeDate(d,'today'));el.append(b)});
   }
   $('#lea-export-journal').addEventListener('click',async()=>{
     const all=await allCheckins(),cs=new Map((all||[]).map(c=>[c.date,c])),dates=[...new Set([...Object.keys(journals),...history.map(x=>x.date),...cs.keys()])].sort();
-    const lines=[['Date','Steps','Workout count',...mealTypes.map(m=>m+' kcal'),'Daily total kcal','Weight (kg)','Waist (cm)','Notes','Photo count'],...dates.map(d=>{const j=journals[d],c=cs.get(d);return [d,j?.steps,history.filter(h=>h.date===d).length,...mealTypes.map(m=>j?.meals?.[m]?.kcal),dailyCalories(j),c?.weight,c?.waist,c?.notes,c?.photos?.length]})];
+    const lines=[['Date','Steps','Workout count',...mealTypes.map(m=>m+' kcal'),'Daily total kcal','Weight (kg)','Bust (cm)','Waist (cm)','Hips (cm)','Thigh (cm)','Arms (cm)','Notes','Photo count'],...dates.map(d=>{const j=journals[d],c=cs.get(d);return [d,j?.steps,history.filter(h=>h.date===d).length,...mealTypes.map(m=>j?.meals?.[m]?.kcal),dailyCalories(j),...measurementFields.map(k=>c?.[k]),c?.notes,c?.photos?.length]})];
     const csv=lines.map(row=>row.map(v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\n');
     const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='lea-daily-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
