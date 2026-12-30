@@ -170,7 +170,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     {d:'Sun',name:'Recovery',meta:'Rest day',items:[exercise('Gentle stretches','time',1,5,0,300,'Optional stretching or full rest.')]}
   ];
   // Date-specific programme entries, maintained through GitHub. Empty dates are intentional.
-  const programmeByDate={};
+  const programmeByDate={"2026-12-30":"Lower body & core — Kettlebell swings: 100 reps; Bodyweight squats: 3 sets; Heel taps: 3 sets; Reverse crunches: 2 sets; Cooldown stretches completed."};
   function renderProgramme(){
     $('#lea-programme-title').hidden=false;$('#lea-programme-date').textContent=shortDate(weekStart)+' – '+shortDate(shiftDate(weekStart,6));
     $('#lea-checkin-panel').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=true;$('#lea-day-content').hidden=false;
