@@ -416,6 +416,21 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   const journalKey=prefix+'daily-journal-v1';
   let journals=load(journalKey,{}),view='today',viewToken=0;
   if(!journals||typeof journals!=='object'||Array.isArray(journals))journals={};
+// One-time meal log requested for 30 Dec 2026. Preserve other journal data and later user edits.
+  const mealLogUpdateKey=journalKey+':2026-12-30-meals-v1';
+  try{
+    if(localStorage.getItem(mealLogUpdateKey)!=='done'){
+      const date='2026-12-30', previous=journals[date]||{}, meals={...previous.meals};
+      for(const [name,kcal] of Object.entries({Breakfast:510,Lunch:700,Dinner:460,Snacks:110})){
+        meals[name]={...meals[name],kcal};
+      }
+      const updated={...journals,[date]:{...previous,meals}};
+      localStorage.setItem(journalKey,JSON.stringify(updated));
+      journals=updated;
+      localStorage.setItem(mealLogUpdateKey,'done');
+    }
+  }catch(e){console.warn('Could not initialize meal log',e)}
+
   const prettyDate=d=>parseDate(d).toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const shortDate=d=>parseDate(d).toLocaleDateString('en-MY',{day:'numeric',month:'short'});
   const numberText=n=>Number(n).toLocaleString('en-MY');
