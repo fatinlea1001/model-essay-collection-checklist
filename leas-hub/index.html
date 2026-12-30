@@ -134,7 +134,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
       <p class="notice" role="status" id="lea-journal-status">Meals and steps save automatically on this device. Google Sheets sync currently covers workouts only.</p>
     </section>
     <section id="lea-progress-view" hidden>
-      <h2>Progress</h2><p class="muted">Your saved records on this device.</p>
+      <h2>Progress</h2><p class="muted">Daily logs and measurement history.</p>
       <div class="journal-card"><h3>Weight</h3><div id="lea-weight-chart"></div></div>
       <div class="journal-card"><h3>Calories</h3><p class="muted">Logged daily totals; incomplete days may be partial.</p><div id="lea-calorie-chart"></div></div>
       <div class="journal-card"><h3>Steps</h3><div id="lea-step-chart"></div></div>
@@ -144,7 +144,6 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
       <div class="journal-card"><h3>Hips</h3><div id="lea-hips-chart"></div></div>
       <div class="journal-card"><h3>Thigh</h3><div id="lea-thigh-chart"></div></div>
       <div class="journal-card"><h3>Arms</h3><div id="lea-arms-chart"></div></div>
-      <button type="button" id="lea-open-daily-checkin" style="width:100%;margin-bottom:18px">Manage private check-ins</button>
       <h3>Daily records</h3><div id="lea-date-history" class="log-list"></div>
       <button type="button" id="lea-open-history" style="width:100%">Workout history &amp; Google Sheets</button>
       <button type="button" id="lea-export-journal" style="width:100%;margin-top:8px">Export daily records (CSV)</button>
@@ -281,6 +280,18 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   // Daily check-ins are isolated from workout sync. Only local IndexedDB
   // stores photos; no network call ever contains a photo or measurement.
   const measurementFields=['weight','bust','waist','hips','thigh','arms'];
+  // GitHub-managed measurements by ISO date. Weight in kg; other values in cm.
+  // Only add entries explicitly provided for publication. Local photos remain private.
+  const managedMeasurementsByDate={};
+  function mergeMeasurements(local){
+    const rows=new Map((local||[]).map(c=>[c.date,{...c}]));
+    for(const [date,entry] of Object.entries(managedMeasurementsByDate)){
+      const row=rows.get(date)||{date};
+      for(const k of measurementFields)if(typeof entry[k]==='number'&&Number.isFinite(entry[k]))row[k]=entry[k];
+      rows.set(date,row);
+    }
+    return [...rows.values()];
+  }
   let checkinDbPromise,checkinPhotos=[],photoUrls=[],checkinDate='',checkinLoading=false,checkinDirty=false,checkinOp=0;
   function checkinDb(){
     if(!checkinDbPromise)checkinDbPromise=new Promise((resolve,reject)=>{
@@ -470,7 +481,6 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
   $('#lea-prev-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,view==='programme'?-7:-1)));
   $('#lea-next-date').addEventListener('click',()=>changeDate(shiftDate(selectedDate,view==='programme'?7:1)));
   $('#lea-current-date').addEventListener('click',()=>changeDate(todayDate(),view==='programme'?'programme':'today'));
-  $('#lea-open-daily-checkin').addEventListener('click',()=>navigate('checkin'));
   $('#lea-open-history').addEventListener('click',()=>navigate('history'));
   function emptyMessage(container,msg){const p=document.createElement('p');p.className='muted';p.textContent=msg;container.append(p)}
   // Graphs use only recorded observations, with calendar-proportional dates.
@@ -511,7 +521,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     showProgressCharts([]);
     const el=$('#lea-date-history');el.replaceChildren();emptyMessage(el,'Loading…');
     const result=await allCheckins();if(token!==viewToken||view!=='progress')return;
-    const all=result||[];showProgressCharts(all);
+    const all=mergeMeasurements(result);showProgressCharts(all);
     if(result===null)emptyMessage($('#lea-weight-chart'),'Check-in storage could not be read.');
     const checkins=new Map(all.map(c=>[c.date,c]));
     const dates=[...new Set([...Object.keys(journals),...history.map(x=>x.date),...checkins.keys()])].sort().reverse();
@@ -520,7 +530,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
       const title=document.createElement('b');title.textContent=prettyDate(d);const desc=document.createElement('div');desc.className='muted';desc.textContent=[n?n+' workout(s)':null,j?.steps!=null?numberText(j.steps)+' steps':null,dailyCalories(j)!==null?numberText(dailyCalories(j))+' kcal':null,c?.weight!=null?c.weight+' kg':null,c?.photos?.length?c.photos.length+' photo(s)':null,c?.notes?'Notes':null].filter(Boolean).join(' · ')||'Check-in';b.append(title,desc);b.addEventListener('click',()=>changeDate(d,'today'));el.append(b)});
   }
   $('#lea-export-journal').addEventListener('click',async()=>{
-    const all=await allCheckins(),cs=new Map((all||[]).map(c=>[c.date,c])),dates=[...new Set([...Object.keys(journals),...history.map(x=>x.date),...cs.keys()])].sort();
+    const all=mergeMeasurements(await allCheckins()),cs=new Map(all.map(c=>[c.date,c])),dates=[...new Set([...Object.keys(journals),...history.map(x=>x.date),...cs.keys()])].sort();
     const lines=[['Date','Steps','Workout count',...mealTypes.map(m=>m+' kcal'),'Daily total kcal','Weight (kg)','Bust (cm)','Waist (cm)','Hips (cm)','Thigh (cm)','Arms (cm)','Notes','Photo count'],...dates.map(d=>{const j=journals[d],c=cs.get(d);return [d,j?.steps,history.filter(h=>h.date===d).length,...mealTypes.map(m=>j?.meals?.[m]?.kcal),dailyCalories(j),...measurementFields.map(k=>c?.[k]),c?.notes,c?.photos?.length]})];
     const csv=lines.map(row=>row.map(v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\n');
     const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='lea-daily-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
