@@ -170,7 +170,7 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     {d:'Sun',name:'Recovery',meta:'Rest day',items:[exercise('Gentle stretches','time',1,5,0,300,'Optional stretching or full rest.')]}
   ];
   // Date-specific programme entries, maintained through GitHub. Empty dates are intentional.
-  const programmeByDate={"2026-12-30":"Lower body & core — Kettlebell swings: 100 reps; Bodyweight squats: 3 sets; Heel taps: 3 sets; Reverse crunches: 2 sets; Cooldown stretches completed."};
+  const programmeByDate={"2026-12-30":"Lower body & core — Kettlebell swings: 100 reps; Bodyweight squats: 3 sets; Heel taps: 3 sets; Reverse crunches: 2 sets; Cooldown stretches completed.","2026-12-31":"Full-body workout — Incline walking: 1 km, 15 min, 4 km/h, 10% incline; Hip adduction: 20 kg × 12/12/12; Hip abduction: 20 kg × 12/12/12; Shoulder press: 10 kg × 12/10/6 (last set to failure); Rope triceps pushdown: 10 kg × 17, 15 kg × 15/15; Dumbbell wrist curl: 4 kg × 12/12/12; Hammer curl: 4 kg × 12/12; Cooldown: gentle walking and calf, inner thigh, glute, shoulder, triceps and forearm stretches completed (~6 min). Total: 17 strength sets, 207 recorded reps."};
   function renderProgramme(){
     $('#lea-programme-title').hidden=false;$('#lea-programme-date').textContent=shortDate(weekStart)+' – '+shortDate(shiftDate(weekStart,6));
     $('#lea-checkin-panel').hidden=true;$('#lea-history-panel').hidden=true;$('#lea-week').hidden=true;$('#lea-day-content').hidden=false;
