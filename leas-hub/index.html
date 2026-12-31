@@ -431,6 +431,19 @@ html:has(body.hub-home){background:#fff0f5}body.hub-home{color:#50243b}#lea-home
     }
   }catch(e){console.warn('Could not initialize meal log',e)}
 
+  // One-time breakfast log for 31 Dec 2026.
+  try {
+    const key=journalKey+':2026-12-31-breakfast-v1';
+    if(localStorage.getItem(key)!=='done'){
+      const date='2026-12-31', previous=journals[date]||{}, meals={...previous.meals};
+      meals.Breakfast={...meals.Breakfast,kcal:700};
+      const updated={...journals,[date]:{...previous,meals}};
+      localStorage.setItem(journalKey,JSON.stringify(updated));
+      journals=updated;
+      localStorage.setItem(key,'done');
+    }
+  }catch(e){console.warn('Could not initialize breakfast log',e)}
+
   const prettyDate=d=>parseDate(d).toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const shortDate=d=>parseDate(d).toLocaleDateString('en-MY',{day:'numeric',month:'short'});
   const numberText=n=>Number(n).toLocaleString('en-MY');
